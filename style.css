@@ -1,0 +1,86 @@
+body {
+    margin: 0;
+    background: url("/assets/noise2.jpg");
+    background-size: 700px;
+}
+
+.noise-text{
+    background: url("/assets/noise1.jpg");
+    background-size: 8vw;
+
+    color: #fff;
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+    -moz-background-clip:text;
+    background-clip:text;
+
+    font-family: 'Times New Roman', Times, serif;
+    font-size:8vw;
+    padding:0;
+    margin:0;
+    text-align:center;
+    -webkit-text-stroke: 3px white;
+}
+
+.header{
+    background: black;
+}
+
+.header ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    height: 3em;
+    color: white;
+    font-family: Georgia, "Times New Roman", serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.header li {
+    font-size: 1.2em;
+    display: inline-block;
+    margin: 0;
+    padding: 0;
+}
+.header li a {
+    color: white;
+    text-decoration: none;
+    margin: 0px;
+    height: 100%;
+    padding-left: 1em;
+    padding-right: 1em;
+    padding-bottom: 0.5em;
+    padding-top: 0.5em;
+}
+.header li a:hover {
+    background-color: white;
+    color: black;
+
+}
+
+#container {
+    margin: 3em auto;
+    width: 90%;
+    max-width: 700px;
+    background-color: #ddd;
+    color: black;
+    outline-color: black;
+    outline-style: groove;
+    outline-width: 7px;
+    outline-offset: 0;
+}
+
+#content {
+  padding: 10px 5% 20px 5%;
+}
+hr {
+    border-style:inset;
+    border-width: 3px;
+}
+#footer {
+  font-size: 0.8em;
+  padding: 5px 5% 10px 5%;
+}

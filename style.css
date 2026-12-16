@@ -88,16 +88,21 @@ hr {
 }
 
 .vid {
-    margin-top: 2em;
-    margin-bottom: 2em;
-    width: 560px;
-    height: 315px;
+    margin: 2em;
+    width: 100%;
+    max-width: 200px;
+    aspect-ratio: 1;
 
 
     outline-color: black;
     outline-style: outset;
     outline-width: 7px;
     outline-offset: 0;
+}
+.vid-row {
+    display: flex;
+    justify-content: center;
+    width: 100%;
 }
 
 #container h1 {

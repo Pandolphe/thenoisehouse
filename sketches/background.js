@@ -1,14 +1,16 @@
 let ditherGradientShader;
 
 console.log("bck");
-addEventListener("resize", (event) => {setup()})
+addEventListener("resize", (event) => { setup() })
+addEventListener("fullscreenchange", (event) => { setTimeout(setup, 1) })
 
 function setup() {
+  console.log("srioghfghk");
   let canvas = document.getElementById("background-canvas");
 
   var body = document.body,
       html = document.documentElement;
-  var height = Math.max( body.scrollHeight, body.offsetHeight,
+  var height = Math.min( body.scrollHeight, body.offsetHeight,
     html.clientHeight, html.scrollHeight, html.offsetHeight);
 
   createCanvas(window.innerWidth, height, canvas);

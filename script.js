@@ -32,8 +32,6 @@ let authorLink = ""; // Enter your website, social media, etc. Some way for peop
 
 let postsArray = [
 //[ "posts/2020-11-10-Special-Characters-Example.html", encodeURI( 'SpÃ©ci@l "Character\'s" Examp|e' ) ],
-//[ "posts/2020-11-10-My-Third-Post-Example.html" ],
-//[ "posts/2020-11-10-My-Second-Post-Example.html" ],
 [ "posts/2026-12-16-And-the-home-was-built!.html" ] ];
 
 //XXXXXXXXXXXXXXXXXXXXXXXXXXXXX
@@ -56,22 +54,11 @@ const postDateFormat = /\d{4}\-\d{2}\-\d{2}\-/;
 
 //Check if you are in posts (if so, the links will have to go up a directory)
 let relativePath = ".";
-if ( url.includes("posts/") ) {
+if ( url.includes("posts/") || url.includes("pages/")) {
   relativePath = "..";
 }
 
 
-
-//Generate the Header HTML, a series of list items containing links.
-let headerHTML = '<h1 class="noise-text">THE NOISE HOME</h1 >' +
-'<ul> <li><a href="' + relativePath + '/index.html">Home</a></li>' +
-'<li><a href="' + relativePath + '/myself.html">Myself</a></li>' +
-'<li><a href="' + relativePath + '/archive.html">Archive</a></li>' +
-'<li><a href="' + relativePath + '/my-music.html">My music</a></li> </ul>';
-
-//Generate the Footer HTML, which uses the variables defined in the BASIC INFO section above to list info about the site.
-//Note: feel free to remove the references to Zonelets and Neocities! Just be careful not to delete any necessary HTML closing tags or other syntax.
-let footerHTML = "<p>" + blogName + " is written by <a href='" + relativePath + "/pictures.html'>" + authorName + "</a>, built with pure html/css/javascript</p>";
 
 //To do the following stuff, we want to know where we are in the posts array (if we're currently on a post page).
 let currentIndex = -1;
@@ -95,9 +82,9 @@ function formatPostTitle(i) {
     //Remember how we had to use encodeURI for special characters up above? Now we use decodeURI to get them back.
     return decodeURI(postsArray[i][1]);
   } else {
-  //If there is no alternate post title, check if the post uses the date format or not, and return the proper title
-	if (  postDateFormat.test ( postsArray[i][0].slice( 6,17 ) ) ) {
-	  return postsArray[i][0].slice(17,-5).replace(/-/g," ");
+    //If there is no alternate post title, check if the post uses the date format or not, and return the proper title
+  	if (  postDateFormat.test ( postsArray[i][0].slice( 6,17 ) ) ) {
+  	  return postsArray[i][0].slice(17,-5).replace(/-/g," ");
     } else {
       return postsArray[i][0].slice(6,-5).replace(/-/g," ");
     }
@@ -180,17 +167,17 @@ let prevlink = "";
  a "Next Post" link, right? And vice versa with the oldest
  post! That's what the following code handles.*/
 if ( postsArray.length < 2 ) {
-  nextprevHTML = '<a href="' + relativePath + '/index.html">Home</a>';
+  nextprevHTML = '<a href="' + relativePath + '/pages/welcome.html">Home</a>';
 } else if ( currentIndex === 0 ) {
   prevlink = postsArray[currentIndex + 1][0];
-  nextprevHTML = '<a href="' + relativePath + '/index.html">Home</a> | <a href="'+ relativePath + '/' + prevlink +'">Previous Post \u00BB</a>';
+  nextprevHTML = '<a href="' + relativePath + '/pages/welcome.html">Home</a> | <a href="'+ relativePath + '/' + prevlink +'">Previous Post \u00BB</a>';
 } else if ( currentIndex === postsArray.length - 1 ) {
   nextlink = postsArray[currentIndex - 1][0];
-  nextprevHTML = '<a href="' + relativePath + '/' + nextlink +'">\u00AB Next Post</a> | <a href="' + relativePath + '/index.html">Home</a>';
+  nextprevHTML = '<a href="' + relativePath + '/' + nextlink +'">\u00AB Next Post</a> | <a href="' + relativePath + '/pages/welcome.html">Home</a>';
 } else if ( 0 < currentIndex && currentIndex < postsArray.length - 1 ) {
   nextlink = postsArray[currentIndex - 1][0];
   prevlink = postsArray[currentIndex + 1][0];
-  nextprevHTML = '<a href="' + relativePath + '/'+ nextlink +'">\u00AB Next Post</a> | <a href="' + relativePath + '/index.html">Home</a> | <a href="' + relativePath + '/'+ prevlink +'">Previous Post \u00BB</a>';
+  nextprevHTML = '<a href="' + relativePath + '/'+ nextlink +'">\u00AB Next Post</a> | <a href="' + relativePath + '/pages/welcome.html">Home</a> | <a href="' + relativePath + '/'+ prevlink +'">Previous Post \u00BB</a>';
 }
 
 //-----------------------------
@@ -211,20 +198,15 @@ if (document.getElementById("postlistdiv")) {
 if (document.getElementById("recentpostlistdiv")) {
   document.getElementById("recentpostlistdiv").innerHTML = recentPostListHTML;
 }
-if (document.getElementById("header")) {
-  document.getElementById("header").innerHTML = headerHTML;
-}
 if (document.getElementById("blogTitleH1")) {
   document.getElementById("blogTitleH1").innerHTML = blogTitle;
 }
 if (document.getElementById("postTitleH1")) {
   document.getElementById("postTitleH1").innerHTML = currentPostTitle;
+  console.log(currentPostTitle);
 }
 if (document.getElementById("postDate")) {
   document.getElementById("postDate").innerHTML = niceDate;
-}
-if (document.getElementById("footer")) {
-  document.getElementById("footer").innerHTML = footerHTML;
 }
 
 //Dynamically set the HTML <title> tag from the postTitle variable we created earlier

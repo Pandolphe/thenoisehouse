@@ -1,11 +1,10 @@
 body {
     margin: 0;
-    /*background: url("./assets/noise2.jpg");
-    background-size: 700px;*/
+    background: black;
 }
 
 #background-canvas{
-    position: absolute;
+    position: fixed;
     top: 0px;
     left: 0px;
     z-index: -1;

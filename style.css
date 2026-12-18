@@ -1,7 +1,14 @@
 body {
     margin: 0;
-    background: url("./assets/noise2.jpg");
-    background-size: 700px;
+    /*background: url("./assets/noise2.jpg");
+    background-size: 700px;*/
+}
+
+#background-canvas{
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    z-index: -1;
 }
 
 .noise-text{

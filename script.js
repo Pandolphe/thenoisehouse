@@ -48,6 +48,7 @@ let postsArray = [
 
 //==[ 3. GENERATING THE HTML SECTIONS TO BE INSERTED ]==
 
+
 let url = window.location.pathname;
 
 //The date format to look for is 4 digits, hyphen, 2 digits, hyphen, 2 digits, hyphen.
@@ -58,6 +59,8 @@ let relativePath = ".";
 if ( url.includes("posts/") ) {
   relativePath = "..";
 }
+
+
 
 //Generate the Header HTML, a series of list items containing links.
 let headerHTML = '<h1 class="noise-text">THE NOISE HOME</h1 >' +

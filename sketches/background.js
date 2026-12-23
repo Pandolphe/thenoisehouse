@@ -1,19 +1,30 @@
 let BackgroundShader;
 
-let width = window.innerWidth;
-let height = 0;
+let cwidth = window.innerWidth;
+let cheight = 0;
 let body = document.body,
-    html = document.documentElement;
+  html = document.documentElement;
+
+
 
 function setup() {
   let canvas = document.getElementById("background-canvas");
 
 
-  height = Math.max( body.scrollHeight, body.offsetHeight,
+  cheight = Math.max( body.scrollHeight, body.offsetHeight,
     html.clientHeight, html.scrollHeight, html.offsetHeight);
 
-  createCanvas(width, height, canvas);
-  BackgroundShader = buildFilterShader(subtleNoise);
+  createCanvas(cwidth, cheight, canvas);
+
+
+
+  const d = new Date();
+  let day = d.getDate();
+  if (day % 2 == 0) {
+    BackgroundShader = buildFilterShader(biNoise);
+  } else {
+    BackgroundShader = buildFilterShader(subtleNoise);
+  }
 }
 
 //function to
@@ -23,24 +34,32 @@ function setup() {
 function biNoise() {
   // filterColor is an example of a *hook* in a strands shader, which
   // lets you control different parts of the shader's job
+
+  let width_uniform = uniformFloat(() => cwidth);
+  let height_uniform = uniformFloat(() => cheight);
+
   filterColor.begin();
 
-  let outColor;
+  let outColor = color(0);
 
 
-  let x = filterColor.texCoord[0];
-  let y = filterColor.texCoord[1];
+  let x = (filterColor.texCoord[0]*width_uniform) /1000;
+  let y = (filterColor.texCoord[1]*height_uniform) /1000;
 
-  if (noise(100 * x + y) + noise(x + 1000 * y) < 1) {
-    if (random(0, 1) < 0.9) {
-      outColor = color(0);
-    } else {
-      outColor = color(230);
-    }
+  if (noise(100 * x + y, frameCount/200) + noise(x + 1000 * y) < 1) {
+    outColor = color(230);
 
   } else {
-    outColor = color(230);
+    outColor.r += random(0, 0.1);
+    outColor.g += random(0, 0.1);
+    outColor.b += random(0, 0.1);
   }
+/*
+  if (random(0, 1) < 0.9999999) {
+    outColor = color(230);
+  } else {
+    outColor = color(0);
+  }*/
 
   filterColor.set(outColor);
   filterColor.end();
@@ -48,6 +67,9 @@ function biNoise() {
 
 function subtleNoise() {
   filterColor.begin();
+
+  let width_uniform = uniformFloat(() => cwidth);
+  let height_uniform = uniformFloat(() => cheight);
 
   let x = filterColor.texCoord[0];
   let y = filterColor.texCoord[1];
@@ -71,8 +93,8 @@ function subtleNoise() {
 }
 
 function draw() {
-  width = window.innerWidth;
-  height = Math.max( body.scrollHeight, body.offsetHeight, html.clientHeight, html.scrollHeight, html.offsetHeight);
-  resizeCanvas(width, height);
+  cwidth = window.innerWidth;
+  cheight = Math.max( body.scrollHeight, body.offsetHeight, html.clientHeight, html.scrollHeight, html.offsetHeight);
+  resizeCanvas(cwidth, cheight);
   filter(BackgroundShader);
 }

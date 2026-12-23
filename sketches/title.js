@@ -1,11 +1,11 @@
 let textShader;
 
-let width = window.innerWidth;
-let height = 112;
+let cwidth = window.innerWidth;
+let cheight = 112;
 
 async function setup() {
   let canvas = document.getElementById("title-canvas");
-  createCanvas(width, height, canvas);
+  createCanvas(cwidth, cheight, canvas);
   font = await loadFont('../assets/goldentypeitc-bold.ttf');
   textFont(font);
   textSize(50);
@@ -27,7 +27,7 @@ function noiseFilter() {
 
   let result = getTexture(
     filterColor.canvasContent,
-    [x + random(0, 7/width) + 0.01*noise(y,time/10), y + 0.03*noise(x,time)]
+    [x + randomGaussian(0, 2/width) + 0.03*noise(x, y/20 + time/10), y + 0.03*noise(x,time)]
   );
 
   filterColor.set(result);
@@ -35,13 +35,13 @@ function noiseFilter() {
 }
 
 function draw() {
-  width = window.innerWidth;
-  resizeCanvas(width, height);
+  cwidth = window.innerWidth;
+  resizeCanvas(cwidth, cheight);
 
   background(0);
   fill(255);
   textSize(60);
 
-  text("THE NOISE HOUSE", width/2, height/2)
+  text("THE NOISE HOUSE", cwidth/2, cheight/2)
   filter(textShader);
 }

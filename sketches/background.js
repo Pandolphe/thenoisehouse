@@ -72,9 +72,7 @@ function subtleNoise() {
 
 function draw() {
   width = window.innerWidth;
-  console.log("height1");
   height = Math.max( body.scrollHeight, body.offsetHeight, html.clientHeight, html.scrollHeight, html.offsetHeight);
-  console.log("height2");
   resizeCanvas(width, height);
   filter(BackgroundShader);
 }

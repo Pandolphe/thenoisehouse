@@ -6,8 +6,8 @@ let height = 112;
 async function setup() {
   let canvas = document.getElementById("title-canvas");
   createCanvas(width, height, canvas);
-  font = await loadFont('/assets/goldentypeitc-bold.ttf');
-  textFont(font);
+  //font = await loadFont('/assets/goldentypeitc-bold.ttf');
+  //textFont(font);
   textSize(50);
   textAlign(CENTER, CENTER);
 

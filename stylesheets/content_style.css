@@ -1,10 +1,18 @@
+@font-face {
+  font-family: 'GoldenType'; /* set name */
+  src: url("../assets/goldentypeitc-bold.ttf"); /* url of the font */
+}
+
 body {
     margin: 0 auto;
 
     background-color: #ddd;
-    color: black;
+
 
     padding: 10px 5% 20px 5%;
+
+    font-family: 'GoldenType';
+    color: black;
 }
 hr {
     border-color: black;

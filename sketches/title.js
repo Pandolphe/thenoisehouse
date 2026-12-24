@@ -7,7 +7,7 @@ async function setup() {
   let canvas = document.getElementById("title-canvas");
   createCanvas(cwidth, cheight, canvas);
   console.log("before loadFont");
-  font = await loadFont('../assets/goldentypeitc-bold.ttf');
+  font = await loadFont('./assets/goldentypeitc-bold.ttf');
   console.log("after loadFont");
   textFont(font);
   textSize(50);

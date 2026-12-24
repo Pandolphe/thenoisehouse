@@ -1,0 +1,103 @@
+@font-face {
+  font-family: 'GoldenType'; /* set name */
+  src: url("../assets/goldentypeitc-bold.ttf"); /* url of the font */
+}
+
+body {
+    margin: 0 auto;
+
+    background-color: #ddd;
+
+
+    padding: 10px 5% 20px 5%;
+
+    font-family: 'GoldenType';
+    color: black;
+}
+hr {
+    border-color: black;
+    border-style:inset;
+    border-width: 3px;
+    border-left-width: 0px;
+    border-right-width: 0px;
+}
+
+.vid {
+    margin: 2em;
+    width: 100%;
+    max-width: 200px;
+    aspect-ratio: 1;
+
+
+    outline-color: black;
+    outline-style: outset;
+    outline-width: 7px;
+    outline-offset: 0;
+}
+.vid-row {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+h1 {
+    color: black;
+    text-shadow: 3px 3px #aaa;
+}
+
+a, button {
+    color:black;
+    outline: 3px;
+    padding: 0 2px 0 2px;
+    margin: 0 3px 0 3px;
+    outline-color: black;
+    outline-style: outset;
+    background-color: #ccc;
+    text-decoration: none;
+}
+a:hover, button:active {
+    outline-style: inset;
+    background-color: #bbb;
+}
+button {
+    border: none;
+    font-size: inherit;
+    font-family: inherit;
+}
+
+.fadein {
+    animation-duration: 5s;
+    animation-name: fade-in;
+    animation-iteration-count: 1;
+
+}
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+.paragraphs_ul li {
+    list-style: none;
+    margin: 10px 0 10px 0;
+}
+
+.post-list ul {
+    list-style: none;
+    padding-inline-start: 0;
+    padding: 0 1em 0 1em;
+}
+.post-list li {
+    display: flex;
+    align-items: center;
+    padding-bottom: 7px;
+    margin: 10px 0 10px 0;
+    text-indent: 0;
+}
+.post-link {
+    width: 100%;
+    text-align: left;
+    padding: 5px !important;
+}

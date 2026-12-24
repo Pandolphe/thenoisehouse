@@ -1,0 +1,155 @@
+body {
+    margin: 0;
+    background: black;
+}
+
+#background-canvas{
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    z-index: -1;
+}
+
+.noise-text{
+    background: url("./assets/noise1.jpg");
+    background-size: 8vw;
+
+    color: #fff;
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+    -moz-background-clip:text;
+    background-clip:text;
+
+    font-family: 'Times New Roman', Times, serif;
+    font-size:8vw;
+    padding:0;
+    margin:0;
+    text-align:center;
+    -webkit-text-stroke: 0.1vw white;
+}
+
+#header{
+    background: black;
+}
+
+#header ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    height: 3em;
+    font-family: Georgia, "Times New Roman", serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#header li {
+    font-size: 1.2em;
+    display: inline-block;
+    margin: 0;
+    padding: 0;
+}
+#header li a {
+    color: white;
+    text-decoration: none;
+    margin: 0px;
+    height: 100%;
+    padding-left: 1em;
+    padding-right: 1em;
+    padding-bottom: 0.5em;
+    padding-top: 0.5em;
+}
+#header li a:hover {
+    background-color: white;
+    color: black;
+
+}
+
+#container {
+    margin: 3em auto;
+    width: 90%;
+    max-width: 700px;
+    background-color: #ddd;
+    color: black;
+    outline-color: black;
+    outline-style: groove;
+    outline-width: 7px;
+    outline-offset: 0;
+}
+
+#content {
+  padding: 10px 5% 20px 5%;
+}
+hr {
+    border-color: black;
+    border-style:inset;
+    border-width: 3px;
+    border-left-width: 0px;
+    border-right-width: 0px;
+}
+#footer {
+  font-size: 0.8em;
+  padding: 5px 5% 10px 5%;
+}
+
+.vid {
+    margin: 2em;
+    width: 100%;
+    max-width: 200px;
+    aspect-ratio: 1;
+
+
+    outline-color: black;
+    outline-style: outset;
+    outline-width: 7px;
+    outline-offset: 0;
+}
+.vid-row {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+#container h1 {
+    color: black;
+    text-shadow: 3px 3px #aaa;
+}
+
+#container a {
+    color:black;
+    outline: 3px;
+    padding: 0 2px 0 2px;
+    margin: 0 3px 0 3px;
+    outline-color: black;
+    outline-style: outset;
+    background-color: #ccc;
+    text-decoration: none;
+}
+#container a:hover {
+    outline-style: inset;
+    background-color: #bbb;
+}
+
+.paragraphs_ul li {
+    list-style: none;
+    margin: 10px 0 10px 0;
+}
+
+.post-list ul {
+    list-style: none;
+    padding-inline-start: 0;
+    padding: 0 1em 0 1em;
+}
+.post-list li {
+    display: flex;
+    align-items: center;
+    padding-bottom: 7px;
+    margin: 10px 0 10px 0;
+    text-indent: 0;
+}
+.post-link {
+    width: 100%;
+    text-align: left;
+    padding: 5px !important;
+}

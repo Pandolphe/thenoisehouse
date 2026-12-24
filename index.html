@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TheNoiseHouse</title>
+  <script src="https://cdn.jsdelivr.net/npm/p5@2.4.0/lib/p5.js"></script>
+  <link href="./stylesheets/index_style.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+    <iframe id="background" src="./sketches/background.html"></iframe>
+
+    <div id="limiter">
+    <div id="header">
+         <canvas id="title-canvas"></canvas><script src="./sketches/title.js"></script>
+        <ul>
+            <li><a href="./pages/welcome.html" target="main">Home</a></li>
+            <li><a href="./pages/myself.html" target="main">Myself</a></li>
+            <li><a href="./pages/archive.html" target="main">Archive</a></li>
+            <li><a href="./pages/my-music.html" target="main">My music</a></li>
+        </ul>
+    </div>
+
+
+        <div id="wrapper">
+            <div id="container">
+                <iframe name="main" id="content" src="./pages/basement.html" frameBorder="0"></iframe>
+
+                <div>
+                    <hr>
+                    <div id="footer">The Noise House is written by <a href="./pages/myself.html", target="main">Gustave Paulet</a>, and built with bare html, css and javascript.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</body>
+</html>

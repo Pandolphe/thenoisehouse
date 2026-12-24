@@ -65,7 +65,7 @@ function interested() {
 
   if (!interesteded) {
     document.body.innerHTML += "<p>In this case, come and visit the basement! I'm staying here. It was nice talking with you.</p>"
-    document.body.innerHTML += "<a class='fadein' href='./welcome.html'>The Basement</a>"
+    document.body.innerHTML += "<a class='fadein' href='./basement.html'>The Basement</a>"
     interesteded = true;
   }
 }

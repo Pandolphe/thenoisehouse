@@ -6,10 +6,8 @@ let cheight = 112;
 async function setup() {
   let canvas = document.getElementById("title-canvas");
   createCanvas(cwidth, cheight, canvas);
-  console.log("before loadFont");/*
   font = await loadFont('./assets/goldentypeitc-bold.ttf');
-  console.log("after loadFont");
-  textFont(font);*/
+  textFont(font);
   textSize(50);
   textAlign(CENTER, CENTER);
 
